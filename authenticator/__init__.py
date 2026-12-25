@@ -38,14 +38,14 @@ def _consume(connection):
     """
     try:
         channel = connection.channel()
-        channel.exchange_declare(exchange='gestion_interna.rpc', exchange_type='direct', durable=False)
-        channel.queue_declare(queue='gestion_interna.rpc', exclusive=True, durable=False)
+        channel.exchange_declare(exchange='autenticacion.rpc', exchange_type='direct', durable=False)
+        channel.queue_declare(queue='autenticacion.rpc', exclusive=True, durable=False)
         channel.queue_bind(
-            exchange='gestion_interna.rpc',
-            queue='gestion_interna.rpc',
-            routing_key='gestion_interna.rpc'
+            exchange='autenticacion.rpc',
+            queue='autenticacion.rpc',
+            routing_key='autenticacion.rpc'
         )
-        channel.basic_consume(queue='gestion_interna.rpc', on_message_callback=callback)
+        channel.basic_consume(queue='autenticacion.rpc', on_message_callback=callback)
         print('\nEscuchando mensajes de autenticación en modo RPC...')
         channel.start_consuming()
         return channel
